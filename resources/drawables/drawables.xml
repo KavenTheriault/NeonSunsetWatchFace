@@ -1,0 +1,28 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <bitmap id="Background" filename="background.png" dithering="floyd_steinberg" />
+
+    <!-- Time glyphs (gradient + outline + shadow baked in) -->
+    <bitmap id="Digit0" filename="time/digit_0.png" packingFormat="png" />
+    <bitmap id="Digit1" filename="time/digit_1.png" packingFormat="png" />
+    <bitmap id="Digit2" filename="time/digit_2.png" packingFormat="png" />
+    <bitmap id="Digit3" filename="time/digit_3.png" packingFormat="png" />
+    <bitmap id="Digit4" filename="time/digit_4.png" packingFormat="png" />
+    <bitmap id="Digit5" filename="time/digit_5.png" packingFormat="png" />
+    <bitmap id="Digit6" filename="time/digit_6.png" packingFormat="png" />
+    <bitmap id="Digit7" filename="time/digit_7.png" packingFormat="png" />
+    <bitmap id="Digit8" filename="time/digit_8.png" packingFormat="png" />
+    <bitmap id="Digit9" filename="time/digit_9.png" packingFormat="png" />
+    <bitmap id="DigitColon" filename="time/digit_colon.png" packingFormat="png" />
+
+    <!-- Icons -->
+    <bitmap id="IconHeart" filename="icons/heart.png" packingFormat="png" />
+    <bitmap id="IconBattery0" filename="icons/battery_0.png" packingFormat="png" />
+    <bitmap id="IconBattery1" filename="icons/battery_1.png" packingFormat="png" />
+    <bitmap id="IconBattery2" filename="icons/battery_2.png" packingFormat="png" />
+    <bitmap id="IconBattery3" filename="icons/battery_3.png" packingFormat="png" />
+    <bitmap id="IconBluetooth" filename="icons/bluetooth.png" packingFormat="png" />
+    <bitmap id="IconAlarm" filename="icons/alarm.png" packingFormat="png" />
+    <bitmap id="IconDnd" filename="icons/dnd.png" packingFormat="png" />
+    <bitmap id="IconNotification" filename="icons/notification.png" packingFormat="png" />
+</drawables>

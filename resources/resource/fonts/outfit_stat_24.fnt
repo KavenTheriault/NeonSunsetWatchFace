@@ -1,0 +1,18 @@
+info face="outfit_stat_24" size=24 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=30 base=24 scaleW=256 scaleH=32 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="outfit_stat_24_0.png"
+chars count=14
+char id=48 x=0 y=0 width=18 height=21 xoffset=-1 yoffset=5 xadvance=16 page=0 chnl=15
+char id=49 x=19 y=0 width=10 height=19 xoffset=-1 yoffset=6 xadvance=9 page=0 chnl=15
+char id=50 x=30 y=0 width=15 height=20 xoffset=-1 yoffset=5 xadvance=14 page=0 chnl=15
+char id=51 x=46 y=0 width=15 height=20 xoffset=-1 yoffset=6 xadvance=13 page=0 chnl=15
+char id=52 x=62 y=0 width=17 height=19 xoffset=-1 yoffset=6 xadvance=15 page=0 chnl=15
+char id=53 x=80 y=0 width=15 height=20 xoffset=-1 yoffset=6 xadvance=13 page=0 chnl=15
+char id=54 x=96 y=0 width=16 height=20 xoffset=-1 yoffset=6 xadvance=14 page=0 chnl=15
+char id=55 x=113 y=0 width=15 height=19 xoffset=-1 yoffset=6 xadvance=13 page=0 chnl=15
+char id=56 x=129 y=0 width=15 height=21 xoffset=-1 yoffset=5 xadvance=13 page=0 chnl=15
+char id=57 x=145 y=0 width=16 height=20 xoffset=-1 yoffset=5 xadvance=14 page=0 chnl=15
+char id=45 x=162 y=0 width=11 height=6 xoffset=0 yoffset=15 xadvance=11 page=0 chnl=15
+char id=176 x=174 y=0 width=11 height=11 xoffset=-1 yoffset=5 xadvance=10 page=0 chnl=15
+char id=37 x=186 y=0 width=18 height=21 xoffset=-1 yoffset=5 xadvance=16 page=0 chnl=15
+char id=32 x=205 y=0 width=1 height=1 xoffset=0 yoffset=0 xadvance=5 page=0 chnl=15

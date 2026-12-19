@@ -1,0 +1,5 @@
+<resources>
+    <fonts>
+        <font id="StatFont" filename="fonts/outfit_stat_24.fnt"/>
+    </fonts>
+</resources>

@@ -1,0 +1,24 @@
+# Connect IQ build output
+bin/
+*.prg
+*.prg.debug.xml
+*.iq
+gen/
+mir/
+external-mir/
+
+# Signing keys (never commit)
+*.der
+*.pem
+developer_key*
+
+# Asset generator dependencies
+node_modules/
+
+# Editors / OS
+.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

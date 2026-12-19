@@ -1,5 +1,5 @@
 <resources>
     <fonts>
-        <font id="StatFont" filename="fonts/outfit_stat_24.fnt"/>
+        <font id="StatFont" filename="fonts/outfit_stat_30.fnt"/>
     </fonts>
 </resources>

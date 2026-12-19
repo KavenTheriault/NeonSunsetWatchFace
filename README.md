@@ -50,7 +50,7 @@ So everything that needs those effects is rendered ahead of time by `tools/neon-
 
 - **Time:** one PNG per digit and for the colon, with gradient, outline and shadow baked in.
 - **Date:** one PNG per weekday, month and day number (1–31), glow included. Only today's three are loaded.
-- **Icons and weather:** 24px line icons in their final colors.
+- **Icons and weather:** 30px line icons in their final colors.
 - **Stats numbers:** a BMFont bitmap font, tinted at runtime.
 
 Images that use partial transparency are packed with `packingFormat="png"`. Without it the

@@ -15,6 +15,7 @@ const CX = S / 2;
 const font = (f) => opentype.parse(fs.readFileSync(path.join(import.meta.dirname, "fonts", f)).buffer);
 const anton = font("Anton-Regular.ttf");
 const outfitMedium = font("Outfit-Medium.ttf");
+const outfitSemiBold = font("Outfit-SemiBold.ttf");
 const outfitBold = font("Outfit-Bold.ttf");
 
 const mkdir = (d) => fs.mkdirSync(d, { recursive: true });
@@ -53,11 +54,13 @@ function background() {
 }
 
 // ---------------------------------------------------------------- Layout (CSS flow of the artboard)
-// Column: padding-top 62 | date row 22 | +10 | time 140 (line-height 1) | +22 | stats 36 | +34 | icons 24
-const ROW_DATE_CENTER = 62 + 22 / 2;           // 73
-const TIME_TOP = 62 + 22 + 10;                 // 94
-const ROW_STATS_CENTER = TIME_TOP + 140 + 22 + 36 / 2; // 274
-const ROW_ICONS_CENTER = TIME_TOP + 140 + 22 + 36 + 34 + 24 / 2; // 338
+// Column: padding-top 62 | date row 28 | +8 | time 126 (line-height 1) | +18 | stats 40 | +26 | icons 30
+const TIME_SIZE = 126;
+const ROW_DATE_CENTER = 62 + 28 / 2;           // 76
+const TIME_TOP = 62 + 28 + 8;                   // 98
+const ROW_STATS_CENTER = TIME_TOP + TIME_SIZE + 18 + 40 / 2; // 262
+const ROW_ICONS_CENTER = TIME_TOP + TIME_SIZE + 18 + 40 + 26 + 30 / 2; // 323
+const ICON_SIZE = 30, STAT_SIZE = 30;
 
 // CSS "line-height: normal" baseline for a line box centered on `center`.
 function cssBaseline(f, size, center) {
@@ -68,9 +71,9 @@ function cssBaseline(f, size, center) {
 }
 
 // ---------------------------------------------------------------- Time digits
-// Anton 140px, gradient fill, 7px #6a1aa6 stroke underneath, drop-shadow(0 3px 10px rgba(0,0,0,.6)).
+// Anton ${TIME_SIZE}px, gradient fill, 7px #6a1aa6 stroke underneath, drop-shadow(0 3px 10px rgba(0,0,0,.6)).
 function timeDigits() {
-  const size = 140, ls = 3, pad = 16;
+  const size = TIME_SIZE, ls = 3, pad = 16;
   const sc = size / anton.unitsPerEm;
   const asc = anton.tables.hhea.ascender, desc = anton.tables.hhea.descender;
   const baseline = (size - (asc - desc) * sc) / 2 + asc * sc; // within the 140px line box
@@ -120,10 +123,10 @@ function timeDigits() {
 }
 
 // ---------------------------------------------------------------- Date words
-// Outfit Medium 17px, uppercase, letter-spacing .24em, white with
+// Outfit SemiBold 22px, uppercase, letter-spacing .24em, white with
 // text-shadow: 0 0 5px #d58cff, 0 0 14px #a83cf0. Rendered as whole words so the
 // spacing, kerning and glow match the browser. Each image has PAD px around the line box.
-const DATE_SIZE = 17, DATE_LS = 17 * 0.24, DATE_PAD = 20;
+const DATE_SIZE = 22, DATE_LS = 22 * 0.24, DATE_PAD = 20;
 function textPath(f, text, size, ls, x, baseline) {
   const sc = size / f.unitsPerEm;
   const glyphs = f.stringToGlyphs(text);
@@ -136,7 +139,7 @@ function textPath(f, text, size, ls, x, baseline) {
   return { d, width: pen - x }; // width includes the trailing letter-spacing, like CSS
 }
 function dateImages() {
-  const f = outfitMedium, size = DATE_SIZE, P = DATE_PAD;
+  const f = outfitSemiBold, size = DATE_SIZE, P = DATE_PAD;
   const sc = size / f.unitsPerEm;
   const { ascender: asc, descender: desc, lineGap: gap } = f.tables.hhea;
   const box = (asc - desc + gap) * sc;
@@ -227,7 +230,7 @@ function bmfont({ f, size, chars, letterSpacing = 0, blur = 0, gain = 1, name })
   return { base, lineHeight };
 }
 
-// ---------------------------------------------------------------- Icons (24px line icons from the artboard)
+// ---------------------------------------------------------------- Icons (30px line icons from the artboard, 24-unit viewBox scaled up)
 const ICONS = {
   heart: ["#ff4fa3", '<path d="M12 20.5C5 15.5 2.5 12 2.5 8.6A4.6 4.6 0 0 1 12 6.6A4.6 4.6 0 0 1 21.5 8.6C21.5 12 19 15.5 12 20.5Z"/><path d="M6 11.5h3l1.5-3l2.5 6l1.5-3h3.5"/>'],
   bluetooth: ["#8c96ff", '<path d="M7 7.5L17 16.5L12 21V3L17 7.5L7 16.5"/>'],
@@ -238,7 +241,7 @@ const ICONS = {
 const BATTERY_BARS = ["M6 10.5v3", "M9.5 10.5v3", "M13 10.5v3"];
 function icons() {
   const draw = (name, color, body) => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ICON_SIZE}" height="${ICON_SIZE}" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
     writePng(path.join(RES, `drawables/icons/${name}.png`), render(svg));
   };
   for (const [name, [color, body]] of Object.entries(ICONS)) draw(name, color, body);
@@ -251,7 +254,7 @@ background();
 const time = timeDigits();
 mkdir(path.join(RES, "resource/fonts"));
 const date = dateImages();
-const stat = bmfont({ f: outfitBold, size: 24, chars: "0123456789-°% ".split(""), name: "outfit_stat_24" });
+const stat = bmfont({ f: outfitBold, size: STAT_SIZE, chars: "0123456789-°% ".split(""), name: `outfit_stat_${STAT_SIZE}` });
 icons();
 
 // ---------------------------------------------------------------- Weather icons
@@ -264,7 +267,7 @@ function weatherIcons() {
   for (const n of WEATHER) {
     const src = fs.readFileSync(path.join(import.meta.dirname, "node_modules/lucide-static/icons", `${n}.svg`), "utf8");
     const body = src.slice(src.indexOf(">", src.indexOf("<svg")) + 1, src.lastIndexOf("</svg>"));
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ICON_SIZE}" height="${ICON_SIZE}" viewBox="0 0 24 24"><g fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
     writePng(path.join(RES, `drawables/weather/${n}.png`), render(svg));
   }
   fs.writeFileSync(path.join(RES, "drawables/weather.xml"), `<!-- GENERATED by tools/neon-sunset/gen.mjs. Do not edit by hand. -->
@@ -276,7 +279,7 @@ ${WEATHER.map((n) => `    <bitmap id="${wxId(n)}" filename="weather/${n}.png" pa
 weatherIcons();
 
 const dateArr = (kind) => date.words.filter((w) => w.kind === kind);
-const statBaseline = cssBaseline(outfitBold, 24, ROW_STATS_CENTER);
+const statBaseline = cssBaseline(outfitBold, STAT_SIZE, ROW_STATS_CENTER);
 
 const mc = `// GENERATED by tools/neon-sunset/gen.mjs. Do not edit by hand.
 import Toybox.Lang;
@@ -288,7 +291,7 @@ module NeonSunsetLayout {
     // Advances are the CSS widths of each word, trailing letter-spacing included.
     const DATE_Y = ${Math.round(date.top)};
     const DATE_PAD = ${DATE_PAD};
-    const DATE_GAP = 12;
+    const DATE_GAP = 14;
     const DATE_SPACE = ${date.space.toFixed(2)};
     const DATE_DOW_ADVANCE = [${dateArr("Dow").map((w) => w.advance.toFixed(2)).join(", ")}];
     const DATE_MONTH_ADVANCE = [${dateArr("Month").map((w) => w.advance.toFixed(2)).join(", ")}];
@@ -311,18 +314,18 @@ module NeonSunsetLayout {
     const TIME_CHARS = "${time.meta.map((m) => m.ch).join("")}";
     const TIME_ADVANCE = [${time.meta.map((m) => m.advance).join(", ")}];
 
-    // Stats row: icon 24 + gap 7 + value, groups 26 apart
+    // Stats row: icon ${ICON_SIZE} + gap 7 + value, groups 22 apart
     const STATS_CENTER_Y = ${ROW_STATS_CENTER};
     // -1: Connect IQ draws bitmap-font text ~1px lower than the CSS baseline (measured in the simulator),
     // which put the digits below the icon centers
     const STATS_TEXT_Y = ${Math.round(statBaseline - stat.base) - 1};
     const STATS_ICON_GAP = 7;
-    const STATS_GROUP_GAP = 26;
+    const STATS_GROUP_GAP = 22;
 
     // Status icons row
     const ICONS_CENTER_Y = ${ROW_ICONS_CENTER};
-    const ICONS_GAP = 18;
-    const ICON_SIZE = 24;
+    const ICONS_GAP = 20;
+    const ICON_SIZE = ${ICON_SIZE};
 
     // Weather icons (index constants for weatherIconId)
 ${WEATHER.map((n, i) => `    const WX_${n.toUpperCase().replace(/-/g, "_")} = ${i};`).join("\n")}

@@ -8,11 +8,11 @@ module NeonSunsetLayout {
     // Advances are the CSS widths of each word, trailing letter-spacing included.
     const DATE_Y = 42;
     const DATE_PAD = 20;
-    const DATE_GAP = 12;
-    const DATE_SPACE = 7.48;
-    const DATE_DOW_ADVANCE = [45.81, 52.24, 44.37, 51.54, 46.60, 36.84, 42.14];
-    const DATE_MONTH_ADVANCE = [44.22, 42.47, 49.03, 44.85, 48.18, 44.56, 41.72, 48.76, 41.99, 47.77, 49.15, 46.22];
-    const DATE_DAY_ADVANCE = [10.12, 13.28, 13.26, 14.26, 13.34, 13.63, 12.95, 13.40, 13.63, 25.33, 20.23, 23.39, 23.38, 24.38, 23.46, 23.75, 23.07, 23.51, 23.75, 28.49, 23.39, 26.55, 26.54, 27.54, 26.62, 26.91, 25.86, 26.67, 26.91, 28.48, 23.38];
+    const DATE_GAP = 14;
+    const DATE_SPACE = 9.57;
+    const DATE_DOW_ADVANCE = [59.93, 68.13, 58.08, 67.34, 60.85, 48.49, 55.46];
+    const DATE_MONTH_ADVANCE = [58.12, 55.68, 64.17, 58.87, 63.03, 58.43, 54.67, 63.65, 55.15, 62.30, 64.24, 60.32];
+    const DATE_DAY_ADVANCE = [13.35, 17.45, 17.38, 18.57, 17.45, 17.78, 16.83, 17.49, 17.78, 33.15, 26.71, 30.80, 30.73, 31.92, 30.80, 31.13, 30.18, 30.84, 31.13, 37.25, 30.80, 34.89, 34.83, 36.01, 34.89, 35.22, 33.88, 34.94, 35.22, 37.18, 30.73];
 
     // Resource ids, indexed by (Gregorian FORMAT_SHORT value - 1)
     function dateDowId(i as Number) as ResourceId {
@@ -26,23 +26,23 @@ module NeonSunsetLayout {
     }
 
     // Time: one bitmap per glyph, 16px transparent padding left and right
-    const TIME_Y = 91;
+    const TIME_Y = 94;
     const TIME_PAD = 16;
     const TIME_CHARS = "0123456789:";
-    const TIME_ADVANCE = [72, 49, 72, 72, 72, 72, 72, 72, 72, 72, 37];
+    const TIME_ADVANCE = [65, 45, 65, 65, 65, 65, 65, 65, 65, 65, 33];
 
-    // Stats row: icon 24 + gap 7 + value, groups 26 apart
-    const STATS_CENTER_Y = 274;
+    // Stats row: icon 30 + gap 7 + value, groups 22 apart
+    const STATS_CENTER_Y = 262;
     // -1: Connect IQ draws bitmap-font text ~1px lower than the CSS baseline (measured in the simulator),
     // which put the digits below the icon centers
-    const STATS_TEXT_Y = 258;
+    const STATS_TEXT_Y = 242;
     const STATS_ICON_GAP = 7;
-    const STATS_GROUP_GAP = 26;
+    const STATS_GROUP_GAP = 22;
 
     // Status icons row
-    const ICONS_CENTER_Y = 338;
-    const ICONS_GAP = 18;
-    const ICON_SIZE = 24;
+    const ICONS_CENTER_Y = 323;
+    const ICONS_GAP = 20;
+    const ICON_SIZE = 30;
 
     // Weather icons (index constants for weatherIconId)
     const WX_SUN = 0;
